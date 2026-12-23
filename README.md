@@ -6,14 +6,15 @@ AtlasGuard is a planned AIOps platform for network administrators. Its first goa
 
 ## Monitoring architecture (planned)
 
-AtlasGuard will investigate two kinds of events in the same incident workflow.
+The lab targets a single PC with 16 GB of RAM. The first test will use two Cisco routers in GNS3 and one lightweight monitoring VM.
 
-- **Performance** — Prometheus collects network metrics. Grafana displays trends. Thresholds and an Isolation Forest model flag unusual behavior.
-- **Security** — Wazuh analyzes logs and raises alerts, such as repeated failed SSH sign-ins.
+- **Prometheus** stores reachability, latency and interface traffic measurements.
+- **Grafana** displays those measurements so the operator can compare network conditions before and after a repair.
+- **Python** checks thresholds and runs Isolation Forest on the collected metrics. Either can trigger an investigation.
 
-The agent will compare timestamps, affected devices and diagnostic evidence before proposing a change. Events close in time may have unrelated causes. If the evidence is insufficient, the agent will report uncertainty and leave the network unchanged.
+The agent will check live device state over SSH before suggesting a repair. An anomaly score alone cannot authorize a change.
 
-![AtlasGuard monitoring workflow in French showing performance and security alerts, operator approval and verification](AtlasGuard-Supervision.png)
+![AtlasGuard workflow in French showing Prometheus and Grafana, anomaly detection, operator approval and recovery checks](AtlasGuard-Supervision.png)
 
 [Download the French architecture diagram (PDF)](AtlasGuard-Supervision.pdf)
 
@@ -31,14 +32,13 @@ In an isolated GNS3 lab, two Cisco routers lose their OSPF adjacency. The first 
 ## Lab milestones
 
 - [ ] Demonstrate an OSPF outage, operator-approved repair and independent connectivity check.
-- [ ] Replay sanitized authentication logs to verify that a Wazuh alert reaches the agent and triggers a notification without changing any device.
-- [ ] Test both event sources together and verify that a rejected or expired approval prevents execution.
+- [ ] Confirm that rejected or expired approvals leave the routers unchanged.
+- [ ] Measure peak memory use with GNS3, monitoring and local Qwen running together on a 16 GB PC.
 
 ## Roadmap
 
 - [ ] Document a reproducible GNS3 topology and collect baseline metrics in Prometheus. Use gNMI where supported and SNMP otherwise.
 - [ ] Build a Grafana dashboard for reachability, interface traffic and packet loss.
-- [ ] Connect Wazuh security alerts to the incident workflow and check whether they relate to performance events on the same device.
 - [ ] Compare Isolation Forest with fixed thresholds using controlled traffic tests. Report detection time, missed events and false alarms.
 - [ ] Use local Qwen to explain diagnostic evidence. Enforce device permissions and command validation independently in Python.
 - [ ] Test Telegram approval, Netmiko execution and recovery checks, including rejected changes and failed verification.
