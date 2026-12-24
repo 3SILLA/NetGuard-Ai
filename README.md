@@ -1,6 +1,6 @@
-# AtlasGuard
+# NetGuardAi
 
-AtlasGuard is a planned AIOps platform for network administrators. Its first goal is to answer three questions during an outage. What failed? What evidence explains it? Did the approved repair restore connectivity?
+NetGuardAi is a planned AIOps platform for network administrators. Its first goal is to answer three questions during an outage. What failed? What evidence explains it? Did the approved repair restore connectivity?
 
 **Status** — Design phase. This repository contains the project plan, monitoring diagram and Python ignore rules. No runnable release is available yet.
 
@@ -14,9 +14,9 @@ The lab targets a single PC with 16 GB of RAM. The first test will use two Cisco
 
 The agent will check live device state over SSH before suggesting a repair. An anomaly score alone cannot authorize a change.
 
-![AtlasGuard workflow in French showing Prometheus and Grafana, anomaly detection, operator approval and recovery checks](AtlasGuard-Supervision.png)
+![NetGuardAi workflow in French showing Prometheus and Grafana, anomaly detection, operator approval and recovery checks](NetGuardAi-Supervision.png)
 
-[Download the French architecture diagram (PDF)](AtlasGuard-Supervision.pdf)
+[Download the French architecture diagram (PDF)](NetGuardAi-Supervision.pdf)
 
 ## First lab scenario
 
